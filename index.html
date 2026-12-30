@@ -141,9 +141,13 @@ $("#sort").onclick = () => {
 };
 $("#search").oninput = render;
 $("#order").onclick = () => {
-  const data = Object.fromEntries(products.filter(p => cart[p.id]).map(p => [p.id, cart[p.id]]));
-  if (!tg?.initDataUnsafe || !tg.sendData || tg.platform === "unknown") return alert("Buyurtma uchun sahifani bot tugmasi orqali oching.");
-  tg.sendData(JSON.stringify(data));
+  const bot = new URLSearchParams(location.search).get("bot");
+  const chosen = products.filter(p => cart[p.id]);
+  if (!tg?.openTelegramLink || !bot) return alert("Sahifani botdagi Menu tugmasi orqali oching.");
+  if (chosen.length > 15) return alert("Bitta buyurtmada ko'pi bilan 15 xil mahsulot bo'ladi.");
+  const code = n => n.toString(36).padStart(2, "0");
+  tg.openTelegramLink(`https://t.me/${bot}?start=c${chosen.map(p => code(p.id) + code(cart[p.id])).join("")}`);
+  tg.close();
 };
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
