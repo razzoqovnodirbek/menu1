@@ -1,0 +1,6 @@
+[
+ {"id":1,"name":"Pepperoni pitsa","price":75000,"category":"Pitsalar","badge":"Ommabop","image":""},
+ {"id":2,"name":"Chizburger","price":45000,"category":"Burgerlar","badge":"Yangi","image":""},
+ {"id":3,"name":"Limonad","price":18000,"category":"Ichimliklar","badge":"","image":""},
+ {"id":4,"name":"Chizkeyk","price":32000,"category":"Shirinliklar","badge":"","image":""}
+]
